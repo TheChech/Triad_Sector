@@ -17,6 +17,7 @@ using Content.Shared.StatusEffect;
 using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Content.Shared._Funkystation.Fluids; // Funky
 
 namespace Content.Server.Medical
 {
@@ -101,6 +102,9 @@ namespace Content.Server.Medical
                 // Makes a vomit solution the size of 90% of the chemicals removed from the chemstream
                 solution.AddReagent(new ReagentId("Vomit", _bloodstream.GetEntityBloodData(uid)), vomitAmount); // TODO: Dehardcode vomit prototype
             }
+
+            var stainEv = new SpilledOnEvent(uid, solution.Clone()); // Funky - clothing stains
+            RaiseLocalEvent(uid, stainEv);
 
             if (_puddle.TrySpillAt(uid, solution, out var puddle, false))
             {
