@@ -25,6 +25,7 @@ using Content.Shared.Popups;
 using Content.Shared.Slippery;
 using Content.Shared.Inventory; // Funky
 using Content.Shared._Funkystation.Fluids; // Funky
+using Content.Shared._Funkystation.Footprints; // Funky
 using Content.Shared.StepTrigger.Components;
 using Content.Shared.StepTrigger.Systems;
 using Robust.Server.Audio;
@@ -336,7 +337,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         _deletionQueue.Remove(entity);
         UpdateFlammability((entity.Owner, entity.Comp), args.Solution);
         UpdateSlip((entity, entity.Comp), args.Solution);
-        UpdateSlow(entity, args.Solution);
+        UpdateSlow(entity, args.Solution, entity.Comp); // Funky
         UpdateEvaporation(entity, args.Solution);
     }
     private void UpdateFlammability(Entity<PuddleComponent?> entity, Solution? solution)
@@ -440,8 +441,15 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         Dirty(entity, slipComp);
     }
 
-    private void UpdateSlow(EntityUid uid, Solution solution)
+    private void UpdateSlow(EntityUid uid, Solution solution, PuddleComponent puddle) // Funky - puddle param
     {
+        // Funky - footprints
+        if (!puddle.AffectsMovement)
+        {
+            RemComp<SpeedModifierContactsComponent>(uid);
+            return;
+        }
+
         var maxViscosity = 0f;
         foreach (var (reagent, _) in solution.Contents)
         {
@@ -693,6 +701,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         var anchored = _map.GetAnchoredEntities(gridId, mapGrid, tileRef.GridIndices);
         var puddleQuery = GetEntityQuery<PuddleComponent>();
         var sparklesQuery = GetEntityQuery<EvaporationSparkleComponent>();
+        var footprintQuery = GetEntityQuery<FootprintComponent>(); // Funky
 
         while (anchored.MoveNext(out var ent))
         {
@@ -704,6 +713,9 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             }
 
             if (!puddleQuery.TryGetComponent(ent, out var puddle))
+                continue;
+
+            if (footprintQuery.HasComponent(ent.Value)) // Funky
                 continue;
 
             if (TryAddSolution(ent.Value, solution, sound, puddleComponent: puddle))
@@ -740,10 +752,14 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         var anc = _map.GetAnchoredEntities(tile.GridUid, grid, tile.GridIndices);
         var puddleQuery = GetEntityQuery<PuddleComponent>();
+        var footprintQuery = GetEntityQuery<FootprintComponent>(); // Funky
 
         while (anc.MoveNext(out var ent))
         {
             if (!puddleQuery.HasComponent(ent.Value))
+                continue;
+
+            if (footprintQuery.HasComponent(ent.Value)) // Funky
                 continue;
 
             puddleUid = ent.Value;
