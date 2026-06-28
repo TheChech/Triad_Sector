@@ -26,6 +26,7 @@ using Content.Shared.Slippery;
 using Content.Shared.Inventory; // Funky
 using Content.Shared._Funkystation.Fluids; // Funky
 using Content.Shared._Funkystation.Footprints; // Funky
+using Content.Shared._Funkystation.WallStains; // Funky Wall Stains
 using Content.Shared.StepTrigger.Components;
 using Content.Shared.StepTrigger.Systems;
 using Robust.Server.Audio;
@@ -303,6 +304,10 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         {
             var stainEv = new SpilledOnEvent(entity.Owner, splitSol.Clone());
             RaiseLocalEvent(args.Slipped, stainEv);
+
+            // Funky Wall Stains
+            var splashEv = new SplashOnWallEvent(Transform(entity.Owner).Coordinates, splitSol.Clone());
+            RaiseLocalEvent(ref splashEv);
         }
     }
 
@@ -621,6 +626,10 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         _color.RaiseEffect(solution.GetColor(_prototypeManager), targets,
             Filter.Pvs(uid, entityManager: EntityManager));
+
+        // Funky Wall Stains
+        var splashEv = new SplashOnWallEvent(coordinates, solution.Clone());
+        RaiseLocalEvent(ref splashEv);
 
         return TrySpillAt(coordinates, solution, out puddleUid, sound);
     }

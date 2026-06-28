@@ -18,6 +18,7 @@ using Robust.Server.Audio;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Content.Shared._Funkystation.Fluids; // Funky
+using Content.Shared._Funkystation.WallStains; // Funky Wall Stains
 
 namespace Content.Server.Medical
 {
@@ -105,6 +106,10 @@ namespace Content.Server.Medical
 
             var stainEv = new SpilledOnEvent(uid, solution.Clone()); // Funky - clothing stains
             RaiseLocalEvent(uid, stainEv);
+
+            // Funky Wall Stains
+            var splashEv = new SplashOnWallEvent(Transform(uid).Coordinates, solution.Clone());
+            RaiseLocalEvent(ref splashEv);
 
             if (_puddle.TrySpillAt(uid, solution, out var puddle, false))
             {

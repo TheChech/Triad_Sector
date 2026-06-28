@@ -57,7 +57,6 @@
   flavor: bitter
   color: "#FA00AF"
   flammability: 5
-  selfOxidizing: true # Funky change
   tileReactions:
   - !type:FlammableTileReaction
     temperatureMultiplier: 5
