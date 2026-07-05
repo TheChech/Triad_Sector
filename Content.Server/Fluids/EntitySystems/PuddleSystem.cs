@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server._Funkystation.ReagentFires.Systems; // Funky
 using Content.Server.Chemistry.TileReactions;
 using Content.Server.DoAfter;
 using Content.Server.Fluids.Components;
@@ -64,6 +65,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private InventorySystem _inventory = default!; // Funky
+    [Dependency] private ReagentFireSystem _fireSystem = default!; // Funky
 
     private static readonly ProtoId<ReagentPrototype> Blood = "Blood";
 
@@ -332,6 +334,11 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             return;
 
         base.OnSolutionUpdate(entity, ref args);
+
+        // Funky edit - handle reagent fire
+        if (_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.SolutionName, ref entity.Comp.Solution))
+            _fireSystem.UpdateFire(entity);
+        // Funky edit end
 
         if (args.Solution.Volume <= 0)
         {
