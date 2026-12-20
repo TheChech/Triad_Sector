@@ -214,6 +214,7 @@
   physicalDesc: reagent-physical-desc-odorless
   flavor: bitter
   color: "#66ff33"
+  flammability: -30 # Funky change
   metabolisms:
     Gas:
       effects:
@@ -413,6 +414,7 @@
   physicalDesc: reagent-physical-desc-gaseous
   flavor: bitter
   color: "#3a758c"
+  flammability: -50 # Funky change
   boilingPoint: -195.8
   meltingPoint: -210.0
   metabolisms:
