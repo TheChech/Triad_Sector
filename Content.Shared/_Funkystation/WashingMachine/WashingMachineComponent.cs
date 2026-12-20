@@ -5,6 +5,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Funkystation.WashingMachine;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[ComponentProtoName("StainWashingMachine")] // Triad - Nyano SharedWashingMachineComponent already registers as WashingMachine
 public sealed partial class WashingMachineComponent : Component
 {
     [DataField, AutoNetworkedField]

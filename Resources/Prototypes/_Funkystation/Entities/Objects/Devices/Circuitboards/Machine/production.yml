@@ -5,7 +5,7 @@
   description: A machine printed circuit board for an industrial-grade washing machine.
   components:
   - type: MachineBoard
-    prototype: WashingMachine
+    prototype: WashingMachineModelC
     requirements: # Frontier stackRequirements<requirements
       Manipulator: 1
     stackRequirements:

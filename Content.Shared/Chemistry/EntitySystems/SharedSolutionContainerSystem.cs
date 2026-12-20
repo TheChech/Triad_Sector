@@ -450,9 +450,9 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
     }
 
     // Funky start
-    public void BurnFlammableReagents(Entity<SolutionComponent> soln, float fraction)
+    public void BurnFlammableReagentsFunky(Entity<SolutionComponent> soln, float fraction)
     {
-        soln.Comp.Solution.BurnFlammableReagents(fraction, PrototypeManager);
+        soln.Comp.Solution.BurnFlammableReagentsFunky(fraction, PrototypeManager);
         UpdateChemicals(soln);
     }
     // Funky end

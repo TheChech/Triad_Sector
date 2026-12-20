@@ -1,5 +1,5 @@
 ﻿- type: entity
-  id: WashingMachine
+  id: WashingMachineModelC # Triad - Nyano already has WashingMachine
   parent: [ BaseMachinePowered, ConstructibleMachine ]
   name: Nanotrasen Commercial Model-C washing machine
   description: An industrial-grade washing machine designed to clean even the grimiest of uniforms. Keep hands, hard objects and small crewmembers away from drum during cycle.
@@ -19,7 +19,7 @@
     - state: running
       map: [ "washing" ]
       visible: false
-  - type: WashingMachine
+  - type: StainWashingMachine # Triad - renamed component
     washTime: 5
     cooldown: 6
     bluntDamagePerSecond: 6

@@ -1,5 +1,6 @@
 using Content.Shared._Starfall.Particles;
 using Content.Shared.Body.Components;
+using Content.Shared.Body.Events; // Triad
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Gibbing;
 using Robust.Shared.Player;
@@ -21,20 +22,24 @@ namespace Content.Server._Starfall.Particles;
 /// TODO: KILL WHEN GIBBING IS PREDICTED/SHARED I BEG
 public sealed class GibMistParticleSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<BloodstreamComponent, BeingGibbedEvent>(OnBeingGibbed);
+        // Triad - BloodstreamComponent already subscribes to BeingGibbedEvent in SharedBloodstreamSystem, so use BodyComponent
+        SubscribeLocalEvent<BodyComponent, BeingGibbedEvent>(OnBeingGibbed);
     }
 
-    private void OnBeingGibbed(Entity<BloodstreamComponent> ent, ref BeingGibbedEvent args)
+    private void OnBeingGibbed(Entity<BodyComponent> ent, ref BeingGibbedEvent args)
     {
+        if (!TryComp<BloodstreamComponent>(ent, out var bloodstream))
+            return;
+
         var color = Color.Red;
-        var contents = ent.Comp.BloodReferenceSolution.Contents;
-        if (contents.Count > 0 && _proto.TryIndex(contents[0].Reagent.Prototype, out ReagentPrototype? reagentProto))
+        // Triad - no BloodReferenceSolution here; use the blood reagent prototype
+        if (_proto.TryIndex(bloodstream.BloodReagent, out ReagentPrototype? reagentProto))
             color = reagentProto.SubstanceColor;
 
         RaiseNetworkEvent(new GibMistParticleEvent(_transform.GetMapCoordinates(ent), color), Filter.Pvs(ent.Owner));

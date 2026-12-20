@@ -13,12 +13,12 @@ namespace Content.Shared._Funkystation.WashingMachine;
 
 public abstract class SharedWashingMachineSystem : EntitySystem
 {
-    [Dependency] protected readonly IGameTiming Timing = null!;
-    [Dependency] protected readonly SharedAudioSystem Audio = null!;
-    [Dependency] private readonly SharedPowerReceiverSystem _power = null!;
-    [Dependency] protected readonly SharedEntityStorageSystem Storage = null!;
-    [Dependency] protected readonly SharedAppearanceSystem Appearance = null!;
-    [Dependency] private readonly SharedPopupSystem _popup = null!;
+    [Dependency] protected IGameTiming Timing = null!;
+    [Dependency] protected SharedAudioSystem Audio = null!;
+    [Dependency] private SharedPowerReceiverSystem _power = null!;
+    [Dependency] protected SharedEntityStorageSystem Storage = null!;
+    [Dependency] protected SharedAppearanceSystem Appearance = null!;
+    [Dependency] private SharedPopupSystem _popup = null!;
 
     public override void Initialize()
     {
@@ -42,7 +42,8 @@ public abstract class SharedWashingMachineSystem : EntitySystem
         if (ent.Comp.State != WashingMachineState.Idle || !_power.IsPowered(ent.Owner) || Storage.IsOpen(ent.Owner))
             return;
 
-        if (!TryComp<EntityStorageComponent>(ent, out var storage) || storage.Contents.ContainedEntities.Count == 0)
+        SharedEntityStorageComponent? storage = null; // Triad - EntityStorageComponent is server-only here
+        if (!Storage.ResolveStorage(ent, ref storage) || storage.Contents.ContainedEntities.Count == 0)
             return;
 
         if (Timing.CurTime < ent.Comp.NextWashAllowed)
@@ -64,7 +65,8 @@ public abstract class SharedWashingMachineSystem : EntitySystem
         if (ent.Comp.State != WashingMachineState.Idle || !_power.IsPowered(ent.Owner) || Storage.IsOpen(ent.Owner))
             return;
 
-        if (!TryComp<EntityStorageComponent>(ent, out var storage) || storage.Contents.ContainedEntities.Count == 0)
+        SharedEntityStorageComponent? storage = null; // Triad - EntityStorageComponent is server-only here
+        if (!Storage.ResolveStorage(ent, ref storage) || storage.Contents.ContainedEntities.Count == 0)
             return;
 
         var user = args.User;
@@ -92,7 +94,8 @@ public abstract class SharedWashingMachineSystem : EntitySystem
         if (Timing.CurTime < ent.Comp.NextWashAllowed)
             return false;
 
-        if (!TryComp<EntityStorageComponent>(ent, out var storage) || storage.Contents.ContainedEntities.Count == 0)
+        SharedEntityStorageComponent? storage = null; // Triad - EntityStorageComponent is server-only here
+        if (!Storage.ResolveStorage(ent, ref storage) || storage.Contents.ContainedEntities.Count == 0)
             return false;
 
         ent.Comp.State = WashingMachineState.Washing;

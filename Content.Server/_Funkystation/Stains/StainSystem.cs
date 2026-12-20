@@ -7,7 +7,7 @@ namespace Content.Server._Funkystation.Stains;
 
 public sealed class StainSystem : SharedStainSystem
 {
-    [Dependency] private readonly TagSystem _tag = null!;
+    [Dependency] private TagSystem _tag = null!;
 
     protected override void OnStained(Entity<StainableComponent> ent, Entity<SolutionComponent> solution)
     {

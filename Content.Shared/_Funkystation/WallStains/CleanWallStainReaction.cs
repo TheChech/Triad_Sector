@@ -1,13 +1,19 @@
-﻿using Content.Shared._Funkystation.WallStains.Components;
+using Content.Shared._Funkystation.WallStains.Components;
 using Content.Shared.EntityEffects;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Funkystation.WallStains;
 
+// Triad - ported to the older EntityEffect API
 public sealed partial class CleanWallStainReaction : EntityEffect
 {
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser args, float amount, EntityUid? origin)
+    protected override string? ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+        => null;
+
+    public override void Effect(EntityEffectBaseArgs args)
     {
-        var entMan = IoCManager.Resolve<IEntityManager>();
+        var entMan = args.EntityManager;
+        var target = args.TargetEntity;
 
         if (!entMan.HasComponent<StainedWallComponent>(target))
             return;

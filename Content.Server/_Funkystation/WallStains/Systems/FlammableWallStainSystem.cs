@@ -83,7 +83,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
                         if (wallTile + stain.Direction == fireTile || offset == Vector2i.Zero)
                         {
                             if (_solution.TryGetSolution(child, stain.SolutionName, out var solComp))
-                                fireComp.Flammability = solComp.Value.Comp.Solution.GetSolutionFlammability(_proto);
+                                fireComp.Flammability = solComp.Value.Comp.Solution.GetAverageFlammability(_proto);
                             else
                                 fireComp.Flammability = 0;
 
@@ -113,7 +113,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
         if (TryComp<WallStainComponent>(uid, out var stain) &&
             _solution.TryGetSolution(uid, stain.SolutionName, out var solComp))
         {
-            component.Flammability = solComp.Value.Comp.Solution.GetSolutionFlammability(_proto);
+            component.Flammability = solComp.Value.Comp.Solution.GetAverageFlammability(_proto);
         }
         else
         {
@@ -229,7 +229,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
             if (!_solution.TryGetSolution(uid, currentStain.SolutionName, out var solComp))
                 continue;
 
-            var flammability = solComp.Value.Comp.Solution.GetSolutionFlammability(_proto);
+            var flammability = solComp.Value.Comp.Solution.GetAverageFlammability(_proto);
             var selfOxidizing = solComp.Value.Comp.Solution.IsSolutionSelfOxidizing(_proto);
             currentFireComp.Flammability = flammability;
 
@@ -261,7 +261,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
             }
 
             var burnFraction = 0.05f / MathF.Pow(MathF.Max(1f, flammability), 3f);
-            _solution.BurnFlammableReagents(solComp.Value, burnFraction);
+            _solution.BurnFlammableReagentsFunky(solComp.Value, burnFraction);
 
             if (tileMix != null)
             {
@@ -348,7 +348,7 @@ public sealed partial class FlammableWallStainSystem : EntitySystem
                                 if (TryComp<WallStainComponent>(child, out var adjacentStain) &&
                                     _solution.TryGetSolution(child, adjacentStain.SolutionName, out var adjSol))
                                 {
-                                    adjacentFire.Flammability = adjSol.Value.Comp.Solution.GetSolutionFlammability(_proto);
+                                    adjacentFire.Flammability = adjSol.Value.Comp.Solution.GetAverageFlammability(_proto);
                                 }
                                 else
                                 {

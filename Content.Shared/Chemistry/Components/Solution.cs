@@ -1008,7 +1008,7 @@ namespace Content.Shared.Chemistry.Components
         }
 
         // Funky start
-        public int GetSolutionFlammability(IPrototypeManager? protoMan)
+        public int GetAverageFlammability(IPrototypeManager? protoMan)
         {
             if (Volume <= 0)
                 return 0;
@@ -1041,7 +1041,7 @@ namespace Content.Shared.Chemistry.Components
             return false;
         }
 
-        public void BurnFlammableReagents(float fraction, IPrototypeManager? protoMan)
+        public void BurnFlammableReagentsFunky(float fraction, IPrototypeManager? protoMan)
         {
             IoCManager.Resolve(ref protoMan);
             var clone = Clone();

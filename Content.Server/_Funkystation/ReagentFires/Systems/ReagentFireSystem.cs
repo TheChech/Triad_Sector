@@ -69,7 +69,7 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
             Subs.CVar(_cfg, ReagentFireCVars.SmallPuddleBurnThreshold, value => _smallPuddleBurnThreshold = value, true);
             Subs.CVar(_cfg, ReagentFireCVars.SmallPuddleBurnPercent, value => _smallPuddleBurnPercent = value, true);
             SubscribeLocalEvent<TransformComponent, TileExposedEvent>(OnTileExposed);
-            SubscribeLocalEvent<PuddleComponent, TileFireEvent>(OnPuddleTileFire);
+            SubscribeLocalEvent<ReagentPuddleFireComponent, TileFireEvent>(OnPuddleTileFire); // Triad - SharedPuddleSystem already subscribes PuddleComponent+TileFireEvent
             SubscribeLocalEvent<ReagentPuddleFireComponent, ComponentShutdown>(OnFireShutdown);
         }
 
@@ -114,7 +114,7 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
             }
 
             var solution = ent.Comp.Solution.Value.Comp.Solution;
-            var flammability = solution.GetSolutionFlammability(_prototypeManager);
+            var flammability = solution.GetAverageFlammability(_prototypeManager);
             var selfOxidizing = solution.IsSolutionSelfOxidizing(_prototypeManager);
 
             if (flammability <= 0)
@@ -178,9 +178,9 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
             }
         }
 
-        private void OnPuddleTileFire(EntityUid uid, PuddleComponent component, ref TileFireEvent args)
+        private void OnPuddleTileFire(EntityUid uid, ReagentPuddleFireComponent fireComp, ref TileFireEvent args)
         {
-            if (TryComp<ReagentPuddleFireComponent>(uid, out var fireComp) && !fireComp.OnFire)
+            if (HasComp<PuddleComponent>(uid) && !fireComp.OnFire)
             {
                 var effectiveFlammability = fireComp.Flammability * fireComp.VolumeFactor;
                 var ignitionTemp = 573.15f - (50f * effectiveFlammability);
@@ -382,9 +382,9 @@ namespace Content.Server._Funkystation.ReagentFires.Systems
                     burnFraction = MathF.Max(burnFraction, acceleratedFraction);
                 }
 
-                _solutionContainerSystem.BurnFlammableReagents(puddle.Solution.Value, burnFraction);
+                _solutionContainerSystem.BurnFlammableReagentsFunky(puddle.Solution.Value, burnFraction);
 
-                var flammability = solution.GetSolutionFlammability(_prototypeManager);
+                var flammability = solution.GetAverageFlammability(_prototypeManager);
                 var selfOxidizing = solution.IsSolutionSelfOxidizing(_prototypeManager);
 
                 if (flammability <= 0)
