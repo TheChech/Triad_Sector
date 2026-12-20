@@ -280,7 +280,9 @@ public partial class RCDSystem : EntitySystem
         // Try to start the do after
         // <Mono>
         var gridData = mapGridData.Value;
-        var effect = Spawn(effectPrototype, new EntityCoordinates(gridData.GridUid, Vector2.Zero));
+        // Triad - spawn directly on the target tile; spawning at the grid origin and moving it after made
+        // TriggerOnSpawn effects (RCD sparks) fire at the grid origin, several tiles away.
+        var effect = Spawn(effectPrototype, new EntityCoordinates(gridData.GridUid, gridData.Position + new Vector2(0.5f, 0.5f)));
         _transform.SetParent(effect, gridData.GridUid);
         _transform.SetLocalPositionNoLerp(effect, gridData.Position + new Vector2(0.5f, 0.5f));
         // </Mono>
