@@ -109,7 +109,7 @@
   # Moffstation - Start - More Sparks
   - type: ESSparkOnItemToggle
     count: 1
-    sparkPrototype: MoffEffectSparksSilent
+    sparkPrototype: EffectSparksSilent
   # Moffstation - End
   - type: PhysicalComposition
     materialComposition:

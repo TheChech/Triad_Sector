@@ -18,7 +18,7 @@
   - type: AnimationPlayer
   # Moffstation - Start - More sparks
   - type: ESSparkOnTrigger
-    sparkPrototype: MoffEffectSparksWelding
+    sparkPrototype: EffectSparksWelding
   - type: RepeatingTrigger
     delay: 1
   - type: TriggerOnSpawn

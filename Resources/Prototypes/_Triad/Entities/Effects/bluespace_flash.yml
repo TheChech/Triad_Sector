@@ -10,7 +10,7 @@
   - type: TriggerOnSpawn
   - type: ESSparkOnTrigger
     count: 8
-    sparkPrototype: MoffEffectSparksBluespace
+    sparkPrototype: EffectSparksBluespace
   # spawns on portals, should stay in the same spot
   - type: PortalBlacklist
 
@@ -26,4 +26,4 @@
       path: /Audio/Effects/Lightning/lightningbolt.ogg # Triad: Starlight's redspace_thunderclap.ogg was not ported
   - type: ESSparkOnTrigger
     count: 8
-    sparkPrototype: MoffEffectSparksRedspace
+    sparkPrototype: EffectSparksRedspace
