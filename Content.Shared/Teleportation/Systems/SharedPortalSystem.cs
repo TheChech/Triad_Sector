@@ -4,7 +4,7 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
-using Content.Shared._Moffstation.Teleportation.Components;
+using Content.Shared._Triad.Teleportation.Components;
 using Content.Shared.Teleportation.Components;
 using Content.Shared.Weapons.Misc;
 using Content.Shared.Verbs;
@@ -97,10 +97,10 @@ public abstract partial class SharedPortalSystem : EntitySystem
         if (Transform(subject).Anchored)
             return;
 
-        // Moffstation - Begin
+        // Triad - Begin
         if (HasComp<PortalBlacklistComponent>(subject))
             return;
-        // Moffstation - End
+        // Triad - End
 
         // break pulls before portal enter so we dont break shit
         if (TryComp<PullableComponent>(subject, out var pullable) && pullable.BeingPulled)

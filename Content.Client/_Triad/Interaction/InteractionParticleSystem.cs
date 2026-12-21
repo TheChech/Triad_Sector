@@ -1,6 +1,6 @@
-// SPDX-FileCopyrightText: 2026 Janet Blackquill <uhhadd@gmail.com>
+// Made by 2026 Janet Blackquill <uhhadd@gmail.com>
 //
-// SPDX-License-Identifier: MIT
+// License: MIT
 
 using System.Numerics;
 using Robust.Client.Animations;
@@ -9,6 +9,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Triad.Interaction;
 
 namespace Content.Client._Triad.Interaction;
 
@@ -27,13 +28,7 @@ public sealed partial class InteractionParticleSystem : EntitySystem
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
-    }
-
+    [SubscribeLocalEvent, SubscribeNetworkEvent]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         var performer = GetEntity(ev.Performer);
@@ -49,7 +44,6 @@ public sealed partial class InteractionParticleSystem : EntitySystem
             (performer, target) = (target, performer);
         }
 
-        // Moffstation - start - Add in cooldown
         if (TryComp<InteractionParticleTrackerComponent>(performer, out var tracker))
         {
             if (_timing.CurTime < tracker.ExpireTime)
@@ -57,7 +51,6 @@ public sealed partial class InteractionParticleSystem : EntitySystem
 
             RemComp<InteractionParticleTrackerComponent>(performer);
         }
-        // Moffstation - End
 
         var performerXform = Transform(performer);
         var targetXform = Transform(target);
@@ -73,9 +66,7 @@ public sealed partial class InteractionParticleSystem : EntitySystem
         if (used is { } usedEntity && Exists(usedEntity) && TryComp<SpriteComponent>(usedEntity, out var usedSprite))
         {
             _sprite.CopySprite((usedEntity, usedSprite), particle);
-            // ES START
             _sprite.SetDrawDepth(particle, (int) Shared.DrawDepth.DrawDepth.Effects);
-            // ES END
         }
 
         var spriteColor = Comp<SpriteComponent>(particle).Color;

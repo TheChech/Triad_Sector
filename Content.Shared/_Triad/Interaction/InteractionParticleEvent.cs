@@ -1,10 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Janet Blackquill <uhhadd@gmail.com>
+// Made by 2026 Janet Blackquill <uhhadd@gmail.com>
 //
-// SPDX-License-Identifier: MIT
+// License: MIT
 
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._ST.Interaction;
+namespace Content.Shared._Triad.Interaction;
 
 /// <summary>
 /// Data for interaction particles
@@ -19,6 +19,7 @@ public sealed class StellarInteractionParticleEvent(NetEntity performer, NetEnti
     public NetEntity Target = target;
 
     public TimeSpan Cooldown = TimeSpan.FromSeconds(0.25);
+
     /// <summary>
     /// Workaround for event subscription not working w/ the session overload
     /// </summary>
