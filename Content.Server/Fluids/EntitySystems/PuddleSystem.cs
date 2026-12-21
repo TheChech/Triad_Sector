@@ -361,7 +361,10 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         }
 
         var flammability = solution.GetSolutionFlammability(_prototypeManager);
-        _atmos.SetPuddleFlammabilityAtTile(entity.Owner, flammability);
+        // Triad - Funky gives water, CO2, frezon and ice negative flammability. Atmos hotspots take this to a
+        // fractional power (Math.Pow(x, 1.2)), which is NaN for negatives and poisons the fire's temperature.
+        // Negative values still put out reagent fires through the Funky fire systems, which read the solution itself.
+        _atmos.SetPuddleFlammabilityAtTile(entity.Owner, Math.Max(0, flammability));
 
     }
 
