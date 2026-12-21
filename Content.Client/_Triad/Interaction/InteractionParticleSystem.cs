@@ -3,8 +3,6 @@
 // SPDX-License-Identifier: MIT
 
 using System.Numerics;
-using Content.Client._Moffstation.Interaction;
-using Content.Shared._ST.Interaction;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Shared.Map;
@@ -12,9 +10,9 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
-namespace Content.Client._ST.Interaction;
+namespace Content.Client._Triad.Interaction;
 
-public sealed partial class StellarInteractionParticleSystem : EntitySystem
+public sealed partial class InteractionParticleSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SpriteSystem _sprite = default!;

@@ -1,8 +1,5 @@
-namespace Content.Client._Moffstation.Interaction;
+namespace Content.Client._Triad.Interaction;
 
-/// <summary>
-/// This is used for...
-/// </summary>
 [RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class InteractionParticleTrackerComponent : Component
 {

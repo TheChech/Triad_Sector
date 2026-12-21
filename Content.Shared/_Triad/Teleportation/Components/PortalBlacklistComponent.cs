@@ -1,6 +1,6 @@
 using Robust.Shared.GameStates;
 
-namespace Content.Shared._Moffstation.Teleportation.Components;
+namespace Content.Shared._Triad.Teleportation.Components;
 
 /// <summary>
 ///     Prevents this entity from being teleported by portals.
