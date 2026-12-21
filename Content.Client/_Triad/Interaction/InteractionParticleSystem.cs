@@ -22,13 +22,18 @@ public sealed partial class InteractionParticleSystem : EntitySystem
 
     private const string AnimateKey = "particle-animation";
 
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeAllEvent<StellarInteractionParticleEvent>(OnInteractionParticle);
+    }
+
     private static readonly Dictionary<StellarInteractionParticleType, EntProtoId> InteractionParticleIds = new ()
     {
         { StellarInteractionParticleType.Use, "StellarInteractionParticleUse" },
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    [SubscribeNetworkEvent]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         var performer = GetEntity(ev.Performer);
