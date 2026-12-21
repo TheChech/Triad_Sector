@@ -26,6 +26,7 @@ public sealed class FootprintSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypeManager = null!;
     [Dependency] private IRobustRandom _random = null!;
     [Dependency] private InventorySystem _inventory = null!;
+    [Dependency] private StandingStateSystem _standing = null!; // Triad
 
     private static readonly FixedPoint2 MaxVolumePerTile = 50;
     private static readonly EntProtoId FootprintEntityId = "Footprint";
@@ -98,7 +99,8 @@ public sealed class FootprintSystem : EntitySystem
 
         component.DistanceWalked += Vector2.Distance(currentPos, prevPos);
 
-        var isStanding = !TryComp<StandingStateComponent>(uid, out var standing) || standing.Standing;
+        // Triad - laying down (WD) sets CurrentState and never touches the Standing bool, so ask the system
+        var isStanding = !_standing.IsDown(uid);
         var requiredDistance = isStanding ? component.FootstepDistance : component.DragDistance;
 
         if (component.DistanceWalked < requiredDistance)
