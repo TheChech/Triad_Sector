@@ -19,6 +19,9 @@ using Content.Shared.Damage.Systems;
 
 namespace Content.Server._Funkystation.WashingMachine;
 
+/// <summary>
+/// Funky - runs the wash timer and, when it finishes, tells the clothing inside it was washed.
+/// </summary>
 public sealed class WashingMachineSystem : SharedWashingMachineSystem
 {
     [Dependency] private SharedSolutionContainerSystem _solution = null!;

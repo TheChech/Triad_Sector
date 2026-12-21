@@ -5,6 +5,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Funkystation.WallStains;
 
+/// <summary>
+/// Funky - appearance keys for a wall stain's colour and sprite state.
+/// </summary>
 [Serializable, NetSerializable]
 public enum WallStainVisuals : byte
 {

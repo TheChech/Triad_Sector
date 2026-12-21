@@ -1,5 +1,8 @@
 ﻿namespace Content.Shared._Funkystation.WashingMachine;
 
+/// <summary>
+/// Funky - raised on each item when a wash starts. The other events here mark the start and end of a wash.
+/// </summary>
 public sealed class WashingMachineIsBeingWashed : EntityEventArgs
 {
     public EntityUid WashingMachine;

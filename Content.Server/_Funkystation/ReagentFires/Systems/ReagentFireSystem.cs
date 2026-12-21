@@ -27,6 +27,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Funkystation.ReagentFires.Systems
 {
+    /// <summary>
+    /// Funky - flammable puddles catch fire, burn off their fuel, heat the tile and spread to nearby puddles.
+    /// Water and other fire suppressing reagents put them out. Tuned by ReagentFireCVars.
+    /// </summary>
     public sealed partial class ReagentFireSystem : EntitySystem
     {
         [Dependency] private AtmosphereSystem _atmos = null!;

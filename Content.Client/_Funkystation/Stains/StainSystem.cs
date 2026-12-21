@@ -11,6 +11,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Funkystation.Stains;
 
+/// <summary>
+/// Funky - shows the stain sprite on stained clothing, tinted to the colour of the stain solution.
+/// </summary>
 public sealed class StainSystem : SharedStainSystem
 {
     [Dependency] private IPrototypeManager _prototypeManager = null!;

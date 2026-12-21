@@ -4,6 +4,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._Funkystation.WallStains.Systems;
 
+/// <summary>
+/// Funky - applies a wall stain's colour and sprite state from its appearance data.
+/// </summary>
 public sealed partial class WallStainVisualsSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = null!;

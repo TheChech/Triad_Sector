@@ -15,6 +15,9 @@ using Content.Shared._Funkystation.CCVar;
 
 namespace Content.Server._Funkystation.Stains
 {
+    /// <summary>
+    /// Funky - clothing stained with flammable reagents gives its wearer extra fire stacks and can ignite them.
+    /// </summary>
     public sealed class FlammableStainsSystem : EntitySystem
     {
         [Dependency] private FlammableSystem _flammable = null!;

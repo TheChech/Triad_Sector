@@ -107,7 +107,7 @@ namespace Content.Server.Medical
             var stainEv = new SpilledOnEvent(uid, solution.Clone()); // Funky - clothing stains
             RaiseLocalEvent(uid, stainEv);
 
-            // Funky Wall Stains
+            // Funky Wall Stains - vomit also stains nearby walls
             var splashEv = new SplashOnWallEvent(Transform(uid).Coordinates, solution); // Triad - no clone, what stains the walls does not also puddle
             RaiseLocalEvent(ref splashEv);
 

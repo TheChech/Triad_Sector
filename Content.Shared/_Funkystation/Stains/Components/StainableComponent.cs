@@ -5,6 +5,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Funkystation.Stains.Components;
 
+/// <summary>
+/// Funky - clothing that can be stained. Holds the stain solution and wring-out settings.
+/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class StainableComponent : Component
 {

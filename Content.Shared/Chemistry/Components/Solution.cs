@@ -1007,7 +1007,8 @@ namespace Content.Shared.Chemistry.Components
             return GetColorWithout(protoMan);
         }
 
-        // Funky start
+        // Funky start - flammability helpers for reagent fires. Kept apart from Triad's GetSolutionFlammability and
+        // BurnFlammableReagents, which atmos puddle fires still use
         public int GetAverageFlammability(IPrototypeManager? protoMan)
         {
             if (Volume <= 0)

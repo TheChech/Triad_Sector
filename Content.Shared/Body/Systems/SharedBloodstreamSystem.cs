@@ -220,7 +220,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         var totalFloat = total.Float();
         TryModifyBleedAmount(ent.AsNullable(), totalFloat);
 
-        // Funky Wall Stains
+        // Funky Wall Stains - taking 2+ damage splatters 15% of it as blood onto nearby walls
         if (totalFloat >= 2f
             && SolutionContainer.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var bloodForSplatter)
             && bloodForSplatter.Volume > 0)
@@ -415,7 +415,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 tempSolution.AddSolution(temp, _prototypeManager);
             }
 
-            // Funky - clothing stains
+            // Funky - clothing stains: bleeding stains your clothes and those of anyone within 1.5 tiles
             var stainEv = new SpilledOnEvent(ent.Owner, tempSolution);
             RaiseLocalEvent(ent.Owner, stainEv);
 
@@ -497,7 +497,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
             SolutionContainer.RemoveAllSolution(ent.Comp.TemporarySolution.Value);
         }
 
-        // Funky - clothing stains
+        // Funky - clothing stains: spilling all your blood stains your clothes and those of anyone within 1.5 tiles
         var stainEv = new SpilledOnEvent(ent.Owner, tempSol);
         RaiseLocalEvent(ent.Owner, stainEv);
 
@@ -513,7 +513,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
                 break;
         }
 
-        // Funky Wall Stains
+        // Funky Wall Stains - and stains nearby walls
         var splashEv = new SplashOnWallEvent(xform.Coordinates, tempSol); // Triad - no clone, what stains the walls does not also puddle
         RaiseLocalEvent(ref splashEv);
 

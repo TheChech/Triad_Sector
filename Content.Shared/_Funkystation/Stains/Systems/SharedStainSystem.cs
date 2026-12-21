@@ -20,6 +20,10 @@ public enum StainVisuals : byte
     Toggle
 }
 
+/// <summary>
+/// Funky - moves liquid from a SpilledOnEvent into stainable clothing and colours it.
+/// Also adds the wring-out verb and cleans stains when the item is washed.
+/// </summary>
 public abstract class SharedStainSystem : EntitySystem
 {
     [Dependency] private SharedSolutionContainerSystem _solution = null!;

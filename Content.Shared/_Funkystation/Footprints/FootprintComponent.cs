@@ -4,6 +4,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Funkystation.Footprints;
 
+/// <summary>
+/// Funky - a footprint entity on a tile. Holds every print drawn on that tile.
+/// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class FootprintComponent : Component
 {

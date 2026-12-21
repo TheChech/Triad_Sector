@@ -2,6 +2,9 @@
 
 namespace Content.Shared._Funkystation.CCVar;
 
+/// <summary>
+/// Funky - tuning cvars for reagent puddle and stain fires (funkystation.reagent_fire.*).
+/// </summary>
 [CVarDefs]
 public sealed class ReagentFireCVars
 {

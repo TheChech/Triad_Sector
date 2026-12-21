@@ -23,6 +23,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Funkystation.WallStains.Systems;
 
+/// <summary>
+/// Funky - turns SplashOnWallEvent splashes into stains on nearby walls, and handles pouring
+/// into a stain, cleaning it and letting it evaporate.
+/// </summary>
 public sealed partial class WallStainSystem : EntitySystem
 {
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";

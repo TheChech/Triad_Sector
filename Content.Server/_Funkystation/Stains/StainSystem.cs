@@ -5,6 +5,9 @@ using Content.Shared.Tag;
 
 namespace Content.Server._Funkystation.Stains;
 
+/// <summary>
+/// Funky - tags stained clothing so DNA scanners can read the stain.
+/// </summary>
 public sealed class StainSystem : SharedStainSystem
 {
     [Dependency] private TagSystem _tag = null!;

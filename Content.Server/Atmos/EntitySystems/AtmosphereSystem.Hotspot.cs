@@ -139,7 +139,7 @@ namespace Content.Server.Atmos.EntitySystems
             if (tile.Air == null)
                 return;
 
-            // Funky start
+            // Funky start - tell reagent fires this tile is being heated, so flammable puddles on it can ignite
             var ev = new TileExposedEvent(tile.GridIndices, exposedTemperature, exposedVolume, sparkSourceUid);
             RaiseLocalEvent(gridAtmosphere.Owner, ref ev);
             // Funky end

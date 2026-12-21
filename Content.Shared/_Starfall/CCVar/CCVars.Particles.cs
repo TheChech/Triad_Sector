@@ -2,6 +2,9 @@ using Robust.Shared.Configuration;
 
 namespace Content.Shared.CCVar;
 
+/// <summary>
+/// Starfall - client particle quality cvar, set from the Graphics options.
+/// </summary>
 public sealed partial class CCVars
 {
     /// <summary>

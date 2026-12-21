@@ -73,7 +73,7 @@ namespace Content.Server.Doors.Systems
                 if (door.State != DoorState.Closed
                     && door.State != DoorState.Welded
                     && door.State != DoorState.Denying
-                    && door.State != DoorState.Open) // Funky change
+                    && door.State != DoorState.Open) // Funky change - open firelocks get checked too
                 {
                     continue;
                 }
@@ -84,7 +84,7 @@ namespace Content.Server.Doors.Systems
                 {
                     var (pressure, fire) = CheckPressureAndFire(uid, firelock, xform, airtight, airtightQuery, door.State == DoorState.Open); // Funky change
 
-                    // Funky change
+                    // Funky change - an open firelock shuts itself on a pressure or fire difference, a closed one only shows its warning lights
                     if (door.State == DoorState.Open)
                     {
                         if (pressure || fire)
@@ -141,7 +141,7 @@ namespace Content.Server.Doors.Systems
             TransformComponent xform,
             AirtightComponent airtight,
             EntityQuery<AirtightComponent> airtightQuery,
-            bool checkEvenIfOpen = false) // Funky change
+            bool checkEvenIfOpen = false) // Funky change - lets open firelocks run the check
         {
             if (!checkEvenIfOpen && !airtight.AirBlocked) // Funky change
                 return (false, false);
@@ -152,7 +152,7 @@ namespace Content.Server.Doors.Systems
                 return (false, false);
             }
 
-            // Funky change
+            // Funky change - needs a grid with an atmosphere. Triad: no MapAtmosphereComponent check, ships fly in maps without one
             if (!HasComp<GridAtmosphereComponent>(xform.ParentUid) ||
                 !HasComp<MapGridComponent>(xform.ParentUid))
             {

@@ -17,6 +17,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server._Funkystation.Footprints;
 
+/// <summary>
+/// Funky - mobs soak up liquid when they walk through a puddle and leave footprints with it,
+/// or drag marks while lying down. Mopped footprints turn back into puddles.
+/// </summary>
 public sealed class FootprintSystem : EntitySystem
 {
     [Dependency] private TransformSystem _transform = null!;

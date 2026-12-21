@@ -17,6 +17,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Funkystation.WallStains.Systems;
 
+/// <summary>
+/// Funky - wall stains with flammability 4 or more can catch fire, damage the wall and spread to stains next to them.
+/// </summary>
 public sealed partial class FlammableWallStainSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = null!;

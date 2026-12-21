@@ -3,6 +3,9 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Funkystation.ReagentFires
 {
+    /// <summary>
+    /// Funky - appearance keys for burning puddle visuals.
+    /// </summary>
     [Serializable, NetSerializable]
     public enum ReagentPuddleFireVisuals : byte
     {

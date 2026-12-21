@@ -5,6 +5,9 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Funkystation.WallStains;
 
 // Triad - ported to the older EntityEffect API
+/// <summary>
+/// Funky - reagent effect that cleans the wall stains it touches.
+/// </summary>
 public sealed partial class CleanWallStainReaction : EntityEffect
 {
     protected override string? ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)

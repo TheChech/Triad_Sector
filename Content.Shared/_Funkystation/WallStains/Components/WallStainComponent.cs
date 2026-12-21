@@ -3,6 +3,9 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Funkystation.WallStains.Components;
 
+/// <summary>
+/// Funky - a stain on a wall: its solution, colour, sprite and which face of the wall it is on.
+/// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class WallStainComponent : Component
 {

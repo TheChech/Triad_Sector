@@ -110,7 +110,7 @@ public abstract partial class SharedPuddleSystem : EntitySystem
 
     private void OnGetFootstepSound(Entity<PuddleComponent> entity, ref GetFootstepSoundEvent args)
     {
-        if (!entity.Comp.AffectsSound) // Funky
+        if (!entity.Comp.AffectsSound) // Funky - footprints don't change footstep sounds
             return;
 
         if (!_solutionContainerSystem.ResolveSolution(entity.Owner, entity.Comp.SolutionName, ref entity.Comp.Solution,

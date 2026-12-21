@@ -2,6 +2,9 @@
 
 namespace Content.Client._Funkystation.WallStains.Systems;
 
+/// <summary>
+/// Funky - registers the WallStainOverlay that draws wall stains.
+/// </summary>
 public sealed partial class WallStainOverlaySystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlayManager = null!;

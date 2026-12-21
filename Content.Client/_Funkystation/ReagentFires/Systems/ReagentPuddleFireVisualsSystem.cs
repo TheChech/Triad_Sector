@@ -5,6 +5,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client._Funkystation.ReagentFires.Systems
 {
+    /// <summary>
+    /// Funky - draws flames on burning puddles from the fire state and colour the server puts in their appearance data.
+    /// </summary>
     public sealed class ReagentPuddleFireVisualsSystem : EntitySystem
     {
         [Dependency] private AppearanceSystem _appearance = null!;

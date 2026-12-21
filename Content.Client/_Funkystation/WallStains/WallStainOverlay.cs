@@ -14,6 +14,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Funkystation.WallStains;
 
+/// <summary>
+/// Funky - draws each wall stain on the face of the wall it was splashed on.
+/// </summary>
 public sealed partial class WallStainOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";

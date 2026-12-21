@@ -58,6 +58,9 @@ public sealed partial class AbsorbentComponent : Component
     public bool UseAbsorberSolution = true;
 
     [DataField]
+    /// <summary>
+    /// Funky - how close to the mopped spot footprints get cleaned.
+    /// </summary>
     public float FootprintCleaningRange = 0.2f;
 
     /// <summary>

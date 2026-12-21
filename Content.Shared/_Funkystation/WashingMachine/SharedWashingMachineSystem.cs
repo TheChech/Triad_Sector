@@ -11,6 +11,9 @@ using System.Linq;
 
 namespace Content.Shared._Funkystation.WashingMachine;
 
+/// <summary>
+/// Funky - shared washing machine logic: opening and closing, starting a timed wash, sounds and visuals.
+/// </summary>
 public abstract class SharedWashingMachineSystem : EntitySystem
 {
     [Dependency] protected IGameTiming Timing = null!;

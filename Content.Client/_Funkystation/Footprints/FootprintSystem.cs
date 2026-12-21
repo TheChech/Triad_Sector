@@ -4,6 +4,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Funkystation.Footprints;
 
+/// <summary>
+/// Funky - draws the prints stored on a footprint entity as sprite layers, and redraws them when the server sends a FootprintStateEvent.
+/// </summary>
 public sealed class FootprintSystem : EntitySystem
 {
     public override void Initialize()

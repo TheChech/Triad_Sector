@@ -1,5 +1,8 @@
 ﻿namespace Content.Shared._Funkystation.Footprints;
 
+/// <summary>
+/// Funky - on mobs that leave footprints. Sets how much liquid feet and body can carry and how far apart prints are.
+/// </summary>
 [RegisterComponent]
 public sealed partial class FootprintOwnerComponent : Component
 {

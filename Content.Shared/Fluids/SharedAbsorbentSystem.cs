@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Shared._Funkystation.Footprints;
+using Content.Shared._Funkystation.Footprints; // Funky
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -352,6 +352,7 @@ public abstract class SharedAbsorbentSystem : EntitySystem
 
         _melee.DoLunge(user, absorbEnt, Angle.Zero, localPos, null);
 
+        // Funky - mopping a footprint turns it back into a puddle
         RaiseLocalEvent(target, new FootprintCleanEvent());
 
         return true;

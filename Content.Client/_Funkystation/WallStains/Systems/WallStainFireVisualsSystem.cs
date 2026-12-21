@@ -6,6 +6,9 @@ using Robust.Shared.Map;
 
 namespace Content.Client._Funkystation.WallStains.Systems;
 
+/// <summary>
+/// Funky - draws flames on wall stains that are on fire.
+/// </summary>
 public sealed partial class WallStainFireVisualsSystem : EntitySystem
 {
     [Dependency] private ParticleSystem _particles = null!;

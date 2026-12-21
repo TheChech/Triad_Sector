@@ -449,7 +449,7 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
         UpdateChemicals(soln);
     }
 
-    // Funky start
+    // Funky start - burn flammable reagents out of a solution for reagent fires
     public void BurnFlammableReagentsFunky(Entity<SolutionComponent> soln, float fraction)
     {
         soln.Comp.Solution.BurnFlammableReagentsFunky(fraction, PrototypeManager);

@@ -2,6 +2,9 @@
 
 namespace Content.Shared._Funkystation.WallStains.Components;
 
+/// <summary>
+/// Funky - fire state of a flammable wall stain.
+/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class FlammableWallStainComponent : Component
 {
