@@ -4,7 +4,7 @@ using Content.Shared._ES.Sparks.Components;
 
 namespace Content.Server._Triad.Sparks;
 
-public sealed class SparkOnTriggerSystem : EntitySystem
+public sealed partial class SparkOnTriggerSystem : EntitySystem
 {
     [Dependency] private ESSparksSystem _sparks = default!;
 
