@@ -1,5 +1,6 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Atmos.Monitor.Components; // Triad
 using Content.Server.Atmos.Monitor.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -53,10 +54,21 @@ namespace Content.Server.Doors.Systems
             var appearanceQuery = GetEntityQuery<AppearanceComponent>();
             var xformQuery = GetEntityQuery<TransformComponent>();
             var pointLightQuery = GetEntityQuery<PointLightComponent>();
+            var alarmableQuery = GetEntityQuery<AtmosAlarmableComponent>(); // Triad
 
             var query = EntityQueryEnumerator<FirelockComponent, DoorComponent>();
             while (query.MoveNext(out var uid, out var firelock, out var door))
             {
+                // Triad - from upstream Funky: keep open firelocks shut while their air alarm is in danger (high/low
+                // pressure, temperature, gases), not only at the moment the alarm changes state.
+                if (alarmableQuery.TryComp(uid, out var alarmable)
+                    && alarmable.LastAlarmState == AtmosAlarmType.Danger
+                    && door.State == DoorState.Open
+                    && this.IsPowered(uid, EntityManager))
+                {
+                    EmergencyPressureStop(uid, firelock, door);
+                }
+
                 // only bother to check pressure on doors that are some variation of closed.
                 if (door.State != DoorState.Closed
                     && door.State != DoorState.Welded
