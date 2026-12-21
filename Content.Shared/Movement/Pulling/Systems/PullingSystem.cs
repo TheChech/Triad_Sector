@@ -1,4 +1,4 @@
-using Content.Shared._ST.Interaction; // Stellar - interaction particles
+using Content.Shared._Triad.Interaction;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
