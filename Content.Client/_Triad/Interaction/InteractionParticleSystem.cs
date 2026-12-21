@@ -28,7 +28,7 @@ public sealed partial class InteractionParticleSystem : EntitySystem
         { StellarInteractionParticleType.Pull, "StellarInteractionParticlePull" },
     };
 
-    [SubscribeLocalEvent, SubscribeNetworkEvent]
+    [SubscribeNetworkEvent]
     private void OnInteractionParticle(StellarInteractionParticleEvent ev)
     {
         var performer = GetEntity(ev.Performer);
