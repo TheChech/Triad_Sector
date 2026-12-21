@@ -170,7 +170,7 @@ public sealed partial class WallStainSystem : EntitySystem
 
             if (actualTransfer > 0)
             {
-                var split = solution.Clone().SplitSolution(actualTransfer);
+                var split = solution.SplitSolution(actualTransfer); // Triad - take from the splash instead of copying it
                 _solution.TryAddSolution(stainSolution.Value, split);
 
                 var wallForensics = EnsureComp<ForensicsComponent>(wallUid);

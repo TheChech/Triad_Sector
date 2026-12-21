@@ -514,7 +514,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
         }
 
         // Funky Wall Stains
-        var splashEv = new SplashOnWallEvent(xform.Coordinates, tempSol.Clone());
+        var splashEv = new SplashOnWallEvent(xform.Coordinates, tempSol); // Triad - no clone, what stains the walls does not also puddle
         RaiseLocalEvent(ref splashEv);
 
         _puddle.TrySpillAt(ent, tempSol, out _);

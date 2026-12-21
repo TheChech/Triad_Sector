@@ -308,7 +308,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             RaiseLocalEvent(args.Slipped, stainEv);
 
             // Funky Wall Stains
-            var splashEv = new SplashOnWallEvent(Transform(entity.Owner).Coordinates, splitSol.Clone());
+            var splashEv = new SplashOnWallEvent(Transform(entity.Owner).Coordinates, splitSol); // Triad - no clone, stains take from the splash
             RaiseLocalEvent(ref splashEv);
         }
     }
@@ -635,7 +635,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             Filter.Pvs(uid, entityManager: EntityManager));
 
         // Funky Wall Stains
-        var splashEv = new SplashOnWallEvent(coordinates, solution.Clone());
+        var splashEv = new SplashOnWallEvent(coordinates, solution); // Triad - no clone, what stains the walls does not also puddle
         RaiseLocalEvent(ref splashEv);
 
         return TrySpillAt(coordinates, solution, out puddleUid, sound);

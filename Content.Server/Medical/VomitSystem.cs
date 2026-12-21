@@ -108,7 +108,7 @@ namespace Content.Server.Medical
             RaiseLocalEvent(uid, stainEv);
 
             // Funky Wall Stains
-            var splashEv = new SplashOnWallEvent(Transform(uid).Coordinates, solution.Clone());
+            var splashEv = new SplashOnWallEvent(Transform(uid).Coordinates, solution); // Triad - no clone, what stains the walls does not also puddle
             RaiseLocalEvent(ref splashEv);
 
             if (_puddle.TrySpillAt(uid, solution, out var puddle, false))
