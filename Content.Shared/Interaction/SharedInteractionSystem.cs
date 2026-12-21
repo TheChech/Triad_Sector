@@ -28,9 +28,8 @@ using Content.Shared.Timing;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Content.Shared.Wall;
-using Content.Shared._ST.Interaction; // Stellar - Interaction particles
+using Content.Shared._Triad.Interaction;
 using Content.Shared.Inventory.VirtualItem; // Stellar - interaction particles
-using Content.Shared._Goobstation.DoAfter; // Goobstation
 using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Input;
