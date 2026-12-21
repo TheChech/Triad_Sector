@@ -372,23 +372,6 @@ public sealed partial class ElectrocutionSystem : SharedElectrocutionSystem
         return true;
     }
 
-    #region ES
-    private bool TrySpark(EntityUid uid, EntityUid? sourceUid)
-    {
-        if (!sourceUid.HasValue)
-            return false;
-
-        if (!TryComp<StatusEffectsComponent>(uid, out var statusEffects) ||
-            !_statusEffects.CanApplyEffect(uid, StatusEffectKey, statusEffects))
-        {
-            return false;
-        }
-
-        _esSparks.DoSparks(sourceUid.Value);
-        return true;
-    }
-    #endregion
-
     private bool DoCommonElectrocution(EntityUid uid, EntityUid? sourceUid,
         int? shockDamage, TimeSpan time, bool refresh, float siemensCoefficient = 1f,
         StatusEffectsComponent? statusEffects = null)
