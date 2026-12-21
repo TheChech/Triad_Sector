@@ -14,7 +14,7 @@ public sealed partial class ESTimedDespawnComponent : Component
     /// <summary>
     /// How long the entity will exist before despawning
     /// </summary>
-    [ViewVariables, AutoNetworkedField]
+    [DataField, AutoNetworkedField]
     public TimeSpan Lifetime;
 
     /// <summary>
