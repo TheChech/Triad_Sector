@@ -142,8 +142,7 @@ namespace Content.Server.Doors.Systems
 
             // Funky change
             if (!HasComp<GridAtmosphereComponent>(xform.ParentUid) ||
-                !HasComp<MapGridComponent>(xform.ParentUid) ||
-                !HasComp<MapAtmosphereComponent>(xform.MapUid))
+                !HasComp<MapGridComponent>(xform.ParentUid))
             {
                 return (false, false);
             }
