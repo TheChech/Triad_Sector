@@ -7166,3 +7166,14 @@ Entries:
   id: 2816
   time: '2026-12-24T17:49:03.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/980
+- author: BoskiYourk
+  changes:
+    - type: Tweak
+      message: >-
+        Rebalanced the energy and hardlight shields to be more distinct from one
+        another. The energy shield is now focused towards being a defensive tool
+        against energy and plasma weapons, while the hardlight shield is a
+        defensive tool against ballistics and melee.
+  id: 2817
+  time: '2026-12-24T23:36:20.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/982
