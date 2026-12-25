@@ -7177,3 +7177,14 @@ Entries:
   id: 2817
   time: '2026-12-24T23:36:20.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/982
+- author: TheRealMasterChief117
+  changes:
+    - type: Fix
+      message: Fixed 'Drydock store validation' error happening sometimes on ships.
+    - type: Fix
+      message: >-
+        Fixed wall closets deleting when 'clean & store' is used during ship
+        saving.
+  id: 2818
+  time: '2026-12-25T00:13:57.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/983
