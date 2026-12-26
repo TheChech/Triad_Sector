@@ -7188,3 +7188,63 @@ Entries:
   id: 2818
   time: '2026-12-25T00:13:57.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/983
+- author: asterisksoda
+  changes:
+    - type: Fix
+      message: >-
+        Starting an emote with an apostrophe now behaves the same way in Subtle
+        as it already did in Emotes.
+  id: 2819
+  time: '2026-12-26T13:28:01.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/988
+- author: GhostC10
+  changes:
+    - type: Tweak
+      message: Raised IPC overheat threshold a bit
+    - type: Tweak
+      message: Reduced IPC shock dmg vuln
+  id: 2820
+  time: '2026-12-26T13:32:10.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/977
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: >-
+        Fixed desync and potential exploit of the safety boxes able to go
+        through the limit
+  id: 2821
+  time: '2026-12-26T13:35:36.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/992
+- author: Malfaltto
+  changes:
+    - type: Add
+      message: >-
+        All non-unique instruments are available in the Instrument Style tab for
+        Harpies, and have been alphabetized!
+    - type: Add
+      message: Black footwraps are now craftable with 1 cloth!
+    - type: Tweak
+      message: >-
+        Harpies now have a 2 hit per second Unarmed that deals Slash and
+        Piercing, and can wideswing! However, they can no longer disarm.
+    - type: Tweak
+      message: Harpy default scale is now 1.0 from 0.9
+    - type: Fix
+      message: >-
+        Harpy weightless acceleration has now been properly set to 2.5, meaning
+        they now maneuver in zero G as intended.
+    - type: Fix
+      message: >-
+        Resomi, Moth, Asakim and Chimera now properly inherit baseWeightless
+        calls, meaning their zero G movement is correctly set to be above
+        average.
+  id: 2822
+  time: '2026-12-26T13:38:16.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/849
+- author: TheRealMasterChief117
+  changes:
+    - type: Fix
+      message: Fixed ship saving mice inside of a trash bag. Hello?
+  id: 2823
+  time: '2026-12-26T13:41:39.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/997
