@@ -7188,3 +7188,12 @@ Entries:
   id: 2818
   time: '2026-12-25T00:13:57.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/983
+- author: asterisksoda
+  changes:
+    - type: Fix
+      message: >-
+        Starting an emote with an apostrophe now behaves the same way in Subtle
+        as it already did in Emotes.
+  id: 2819
+  time: '2026-12-26T13:28:01.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/988
