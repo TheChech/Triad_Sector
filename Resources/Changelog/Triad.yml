@@ -7241,3 +7241,10 @@ Entries:
   id: 2822
   time: '2026-12-26T13:38:16.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/849
+- author: TheRealMasterChief117
+  changes:
+    - type: Fix
+      message: Fixed ship saving mice inside of a trash bag. Hello?
+  id: 2823
+  time: '2026-12-26T13:41:39.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/997
