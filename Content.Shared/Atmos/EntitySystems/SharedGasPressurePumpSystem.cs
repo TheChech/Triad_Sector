@@ -56,6 +56,7 @@ public abstract partial class SharedGasPressurePumpSystem : EntitySystem
         if (ent.Comp.StartOnMapInit)
         {
             ent.Comp.Enabled = true;
+            Dirty(ent);
         }
         UpdateAppearance(ent);
     }
