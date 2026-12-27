@@ -7248,3 +7248,65 @@ Entries:
   id: 2823
   time: '2026-12-26T13:41:39.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/997
+- author: TheRealMasterChief117
+  changes:
+    - type: Fix
+      message: Fixed an issue with mobs inside of containers with ship saving
+  id: 2824
+  time: '2026-12-27T14:37:44.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1001
+- author: Eillyrea
+  changes:
+    - type: Add
+      message: >-
+        MAPPING [Citadel Auric] Additional Docking Arm, Master Control for
+        Turrets in Armoury, Plasteel Chef Vend, Maps the three remaining statues
+        with their associated lore.
+    - type: Add
+      message: Added TDF and LT. locked Blast Doors
+    - type: Add
+      message: Added the remaining TDF statues to Citadel Auric
+    - type: Tweak
+      message: >-
+        MAPPING [Citadel Auric] Patrol Team Leaders can now access armoury tier
+        1.  Firearms are now more TDF focused.  
+    - type: Fix
+      message: >-
+        MAPPING [Citadel Auric] Prisoners no longer get Darwin Awards from
+        standing next to brig windows. Overclocked Bluespace Reactor generates
+        the correct power.  Access to Blast Doors and Buttons around Auric. 
+        Replaced flatpacker with circuit imprinter.  Camera monitor outside CE
+        room now fixed, no longer watching TV.
+    - type: Fix
+      message: Locked buttons now work as intended
+  id: 2825
+  time: '2026-12-27T14:43:56.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1000
+- author: asterisksoda
+  changes:
+    - type: Fix
+      message: >-
+        Emotes that treat the emoter's displayed name as a proper noun now
+        capitalize the "the" at the beginning of the message (e.g. "The young
+        person claps." instead of "the young person claps.").
+  id: 2826
+  time: '2026-12-27T15:00:50.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1002
+- author: asterisksoda
+  changes:
+    - type: Fix
+      message: Emotes now only start with "the" when identity is blocked.
+  id: 2827
+  time: '2026-12-27T15:12:25.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1003
+- author: TheChech
+  changes:
+    - type: Fix
+      message: Fixed gas pressure pump windows waiting on the server before updating.
+    - type: Fix
+      message: >-
+        Fixed open gaslock windows not updating when their settings are changed
+        from elsewhere, such as an atmos alerts console.
+  id: 2828
+  time: '2026-12-27T15:22:18.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/991
