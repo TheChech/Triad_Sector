@@ -7310,3 +7310,52 @@ Entries:
   id: 2828
   time: '2026-12-27T15:22:18.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/991
+- author: DDrakov
+  changes:
+    - type: Tweak
+      message: Tweaked import function to refresh everytime the button is pressed
+    - type: Fix
+      message: Fixed TDF roles from getting auto purchased berths
+    - type: Fix
+      message: Fixed rare import issue when having a .PNG file that bricks the list.
+  id: 2829
+  time: '2026-12-28T12:57:36.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1005
+- author: BoskiYourk
+  changes:
+    - type: Tweak
+      message: All shelves now have two 6x2 internal storage
+  id: 2830
+  time: '2026-12-28T12:57:52.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1004
+- author: MilonPL
+  changes:
+    - type: Fix
+      message: Fix pulling alert being goofy.
+  id: 2831
+  time: '2026-12-28T13:01:55.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/990
+- author: TheRealMasterChief117
+  changes:
+    - type: Tweak
+      message: >-
+        Plants inside of hydroponics trays now age when retrieved. Make sure to
+        clear out your plants before storing.
+    - type: Fix
+      message: >-
+        Fixed export logic with ship saving to where it would sometimes export
+        the outdated version of the ship
+  id: 2832
+  time: '2026-12-28T15:06:37.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1008
+- author: BoskiYourk
+  changes:
+    - type: Add
+      message: Added a new wall recharger prototype that can be constructed
+    - type: Tweak
+      message: >-
+        Old wall rechargers no longer work, but can now be deconstructed for the
+        parts required to make a new one
+  id: 2833
+  time: '2026-12-28T17:59:40.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1006
