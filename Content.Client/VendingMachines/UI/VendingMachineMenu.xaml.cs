@@ -14,6 +14,7 @@ using FancyWindow = Content.Client.UserInterface.Controls.FancyWindow;
 using Robust.Client.UserInterface;
 using Content.Shared.IdentityManagement;
 using Robust.Client.Graphics;
+using Robust.Shared.Utility;
 
 namespace Content.Client.VendingMachines.UI
 {
@@ -167,7 +168,9 @@ namespace Content.Client.VendingMachines.UI
 
             foreach (var (index, (button, item)) in _listItems)
             {
-                var entry = _inventory[index];
+                if (!_inventory.TryGetValue(index, out var entry))
+                    continue;
+
                 item.SetText(GetItemText(entry));
                 button.Disabled = !_enabled || entry.Amount == 0;
             }
