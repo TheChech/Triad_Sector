@@ -7348,3 +7348,94 @@ Entries:
   id: 2832
   time: '2026-12-28T15:06:37.0000000+00:00'
   url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1008
+- author: BoskiYourk
+  changes:
+    - type: Add
+      message: Added a new wall recharger prototype that can be constructed
+    - type: Tweak
+      message: >-
+        Old wall rechargers no longer work, but can now be deconstructed for the
+        parts required to make a new one
+  id: 2833
+  time: '2026-12-28T17:59:40.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1006
+- author: asterisksoda
+  changes:
+    - type: Tweak
+      message: >-
+        Messages that end in a digit (e.g. "Docking at CB3") now receive
+        automatic punctuation.
+  id: 2834
+  time: '2026-12-29T18:42:26.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1011
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: >-
+        Fixed hitscan weapons spawning blank entities. This should remove the
+        lag present on ships during FTL. Ships with laser mounted weapons
+        basically got fucked over by tens of thousands of blank entities
+  id: 2835
+  time: '2026-12-29T18:50:20.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1010
+- author: BoskiYourk
+  changes:
+    - type: Remove
+      message: Removed Extreme AP
+    - type: Tweak
+      message: >-
+        Changed the Extreme AP speedloader in the contravend to a normal .45
+        magnum AP speedloader, and lowered the price down to 5 TC
+  id: 2836
+  time: '2026-12-29T19:31:09.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1012
+- author: Nox38
+  changes:
+    - type: Tweak
+      message: >-
+        TDF has recently acquired modernized Mark 2 variants of the Basilisk,
+        which are quickly phasing out existing models. Improvements include
+        better armoring and hardsuits for the crew.
+  id: 2837
+  time: '2026-12-31T01:30:37.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/901
+- author: rebaserHEAD
+  changes:
+    - type: Fix
+      message: Thrown items can land in disposal units again, about two times in three
+  id: 2838
+  time: '2026-12-31T18:00:19.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1017
+- author: BoskiYourk
+  changes:
+    - type: Add
+      message: >-
+        Added radar blips to drone cores, RTGs, solars, gunnery servers, and
+        shield generators
+    - type: Tweak
+      message: >-
+        Computers that had radar blips now display as a diamond instead of a
+        square
+    - type: Tweak
+      message: AMEs now properly display their size on the mass scanner
+    - type: Fix
+      message: Large thruster radar blips now display properly on ships
+  id: 2839
+  time: '2026-12-31T18:02:31.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1015
+- author: DDrakov
+  changes:
+    - type: Fix
+      message: Remove invalids upon saving/storing grid.
+    - type: Fix
+      message: Fix popup and text for drydock clean.
+  id: 2840
+  time: '2026-12-31T18:03:38.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1019
+- author: Malfaltto
+  changes:
+    - type: Fix
+      message: Fixed cyan carpet misalignment on center corner.
+  id: 2841
+  time: '2027-01-01T17:27:48.0000000+00:00'
+  url: https://github.com/Triad-Sector-org/Triad_Sector/pull/1022
